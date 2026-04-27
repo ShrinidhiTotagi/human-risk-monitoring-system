@@ -1,21 +1,12 @@
 import joblib
-import numpy as np
+import pandas as pd
+from app.ml.feature_builder import build_features
+from app.ml.model_columns import MODEL_COLUMNS
 
-# load model once
 model = joblib.load("app/ml/phishing_model.pkl")
 
-def extract_features(url: str):
-    # 🔥 SIMPLE REAL FEATURES (you can improve later)
-    return [
-        url.count('.'),
-        len(url),
-        url.count('-'),
-        1 if "@" in url else 0,
-        1 if "https" not in url else 0,
-    ]
-
-def predict_url(url: str):
-    # TEMP SAFE MODEL (until real feature extractor built)
-    if "login" in url or "verify" in url or "bank" in url:
-        return 1
-    return 0
+def predict_url(url: str) -> int:
+    features = build_features(url)
+    row = {col: features.get(col, 0) for col in MODEL_COLUMNS}
+    df = pd.DataFrame([row])
+    return int(model.predict(df)[0])

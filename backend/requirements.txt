@@ -4,3 +4,9 @@ sqlalchemy
 psycopg2-binary
 joblib
 scikit-learn
+pandas
+bcrypt
+python-jose[cryptography]
+python-multipart
+requests
+python-dotenv

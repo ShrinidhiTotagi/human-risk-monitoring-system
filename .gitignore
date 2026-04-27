@@ -1,0 +1,68 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+dist/
+build/
+
+# Environment
+.env
+.env.local
+.env.production
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+logs/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# Documentation (keep only README.md)
+DEPLOYMENT.md
+IMPLEMENTATION_SUMMARY.md
+COMPLETION_SUMMARY.md
+ENTERPRISE_UPGRADE.md
+FILE_MANIFEST.md
+IMPLEMENTATION_GUIDE.md
+LOGIN_REMOVED.md
+PROJECT_COMPLETE.md
+QUICKSTART.md
+README_ENTERPRISE.md
+START_HERE.md
+VERIFICATION_CHECKLIST.md
+VERIFICATION_COMPLETE.md

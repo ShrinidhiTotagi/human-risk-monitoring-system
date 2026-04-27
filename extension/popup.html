@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 320px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0a0f1e;
+      color: #e2e8f0;
+      padding: 16px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #1e3a5f;
+    }
+    .logo { font-size: 24px; }
+    .title {
+      flex: 1;
+      font-size: 14px;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+    .version {
+      font-size: 10px;
+      color: #64748b;
+      background: #0d1f35;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .status-card {
+      background: #0d1f35;
+      border: 1px solid #1e3a5f;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .status-row:last-child { margin-bottom: 0; }
+    .status-label {
+      font-size: 11px;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .status-value {
+      font-size: 12px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+    .status-online {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #00ff9f;
+    }
+    .status-offline {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #ef4444;
+    }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .consent-card {
+      background: rgba(0,255,159,0.05);
+      border: 1px solid rgba(0,255,159,0.2);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .consent-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #00ff9f;
+      margin-bottom: 8px;
+    }
+    .consent-text {
+      font-size: 11px;
+      color: #94a3b8;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+    .btn {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: #00ff9f;
+      color: #0a0f1e;
+    }
+    .btn-primary:hover {
+      background: #00e68a;
+      transform: translateY(-1px);
+    }
+    .btn-danger {
+      background: rgba(239,68,68,0.1);
+      color: #ef4444;
+      border: 1px solid rgba(239,68,68,0.3);
+      margin-top: 8px;
+    }
+    .btn-danger:hover {
+      background: rgba(239,68,68,0.2);
+    }
+    .btn-secondary {
+      background: #0d1f35;
+      color: #e2e8f0;
+      border: 1px solid #1e3a5f;
+      margin-top: 8px;
+    }
+    .btn-secondary:hover {
+      background: #1e3a5f;
+    }
+    .privacy-note {
+      background: rgba(96,165,250,0.05);
+      border: 1px solid rgba(96,165,250,0.15);
+      border-radius: 6px;
+      padding: 10px;
+      font-size: 10px;
+      color: #94a3b8;
+      line-height: 1.5;
+      margin-top: 12px;
+    }
+    .privacy-note strong {
+      color: #60a5fa;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">🛡️</div>
+    <div class="title">Human Risk Monitor</div>
+    <div class="version">v2.0</div>
+  </div>
+
+  <!-- Consent Screen -->
+  <div id="consentScreen" class="hidden">
+    <div class="consent-card">
+      <div class="consent-title">Privacy & Consent</div>
+      <div class="consent-text">
+        This extension monitors your browsing behavior for security awareness training.
+        <br><br>
+        <strong>What we collect:</strong><br>
+        • URLs visited<br>
+        • Login form interactions<br>
+        • Suspicious page indicators<br>
+        <br>
+        <strong>What we DON'T collect:</strong><br>
+        • Passwords or typed content<br>
+        • Personal messages<br>
+        • Payment information<br>
+        • Private browsing data
+      </div>
+      <button class="btn btn-primary" id="giveConsent">I Understand & Agree</button>
+    </div>
+  </div>
+
+  <!-- Status Screen -->
+  <div id="statusScreen" class="hidden">
+    <div class="status-card">
+      <div class="status-row">
+        <span class="status-label">Status</span>
+        <span id="connectionStatus" class="status-online">
+          <span class="dot"></span>
+          <span>Connected</span>
+        </span>
+      </div>
+      <div class="status-row">
+        <span class="status-label">Last Sync</span>
+        <span class="status-value" id="lastSync">Just now</span>
+      </div>
+      <div class="status-row">
+        <span class="status-label">Queued Events</span>
+        <span class="status-value" id="queueSize">0</span>
+      </div>
+    </div>
+
+    <button class="btn btn-secondary" id="reportPhishing">🚨 Report Suspicious Page</button>
+    <button class="btn btn-danger" id="revokeConsent">Pause Monitoring</button>
+
+    <div class="privacy-note">
+      <strong>🔒 Privacy Protected</strong>
+      No passwords or page contents are stored. Only metadata for risk scoring.
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
